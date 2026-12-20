@@ -6,6 +6,9 @@ hero:
   name: 'wysql'
   text: 'Embeddable MySQL'
   tagline: 'Run a real MySQL server locally in WASM, in Node.js and in the browser.'
+  image:
+    src: /img/brand/icon.svg
+    alt: wysql
   actions:
     - theme: brand
       text: Get Started

@@ -22,18 +22,8 @@
 }
 
 .VPHomeHero .VPImage.image-src {
-  max-width: min(calc(250px + 25vw), 560px);
-  margin-left: -40px;
-  margin-top: 10px;
-}
-@media (max-width: 959px) {
-  .VPHomeHero .image .image-container {
-    height: calc(190px + 15vw) !important;
-    margin-top: -20px;
-  }
-  .VPHomeHero .VPImage.image-src {
-    margin-left: 0px;
-  }
+  max-width: min(calc(120px + 15vw), 300px);
+  max-height: none;
 }
 
 .VPFeatures {
