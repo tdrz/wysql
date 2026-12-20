@@ -1,4 +1,4 @@
-[submodule "mysql-wysql"]
-	path = mysql-wysql
-	url = /home/vtdr/src/mysql-server
+[submodule "mysql-server-wysql"]
+	path = mysql-server-wysql
+	url = https://github.com/tdrz/mysql-server-wysql
 	branch = 9.7-wysql

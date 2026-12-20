@@ -22,14 +22,14 @@ await db.close()
 
 | Path                  | What                                                                                      |
 | --------------------- | ----------------------------------------------------------------------------------------- |
-| `mysql-wysql/`        | git submodule: MySQL server, branch `9.7-wysql`, with the Emscripten port and the builder |
+| `mysql-server-wysql/`        | git submodule: MySQL server, branch `9.7-wysql`, with the Emscripten port and the builder |
 | `packages/wysql`      | the TypeScript library around the wasm build                                              |
 | `packages/wysql-repl` | an interactive SQL REPL for the browser (React component and web component)               |
 | `docs/`               | the documentation site ([VitePress](https://vitepress.dev)), with a REPL in the page      |
 
-`mysql-wysql` builds `mysqld` to WebAssembly (wasm64 with threads) inside a
+`mysql-server-wysql` builds `mysqld` to WebAssembly (wasm64 with threads) inside a
 docker image that holds all build dependencies; see
-`mysql-wysql/README-WYSQL-DEV.md`.
+`mysql-server-wysql/README-WYSQL-DEV.md`.
 
 ## Requirements
 
@@ -56,7 +56,7 @@ pnpm build:all:debug    # unminified TypeScript
 
 The first `wasm:build` also builds the docker image `wysql-builder` and
 takes a while; later builds are incremental (build trees are kept in
-`mysql-wysql/build-wysql/`).
+`mysql-server-wysql/build-wysql/`).
 
 ## Testing
 

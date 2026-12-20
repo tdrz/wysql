@@ -9,8 +9,8 @@
   "scripts": {
     "ts:build": "pnpm -r --filter \"./packages/**\" build",
     "ts:build:debug": "DEBUG=true pnpm ts:build",
-    "wasm:copy-wysql": "mkdir -p ./packages/wysql/release/ && cp ./mysql-wysql/dist/bin/mysqld.* ./packages/wysql/release/",
-    "wasm:build": "cd mysql-wysql && ./build-with-docker.sh && cd .. && pnpm wasm:copy-wysql",
+    "wasm:copy-wysql": "mkdir -p ./packages/wysql/release/ && cp ./mysql-server-wysql/dist/bin/mysqld.* ./packages/wysql/release/",
+    "wasm:build": "cd mysql-server-wysql && ./build-with-docker.sh && cd .. && pnpm wasm:copy-wysql",
     "wasm:build:debug": "DEBUG=true pnpm wasm:build",
     "build:all": "pnpm wasm:build && pnpm ts:build",
     "build:all:debug": "DEBUG=true pnpm build:all",
