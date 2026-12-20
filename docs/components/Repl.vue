@@ -1,8 +1,8 @@
 <script setup>
 import { ref, shallowRef, watch, onBeforeUnmount } from 'vue'
-import 'wysql-repl/webcomponent'
-import { defaultDarkThemeInit } from 'wysql-repl/webcomponent'
-import { WySQL } from 'wysql'
+import '@tdrz/wysql-repl/webcomponent'
+import { defaultDarkThemeInit } from '@tdrz/wysql-repl/webcomponent'
+import { WySQL } from '@tdrz/wysql'
 
 const props = defineProps({
   // Start the server right away. Otherwise wait for a click: starting

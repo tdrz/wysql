@@ -18,7 +18,7 @@ hero:
       link: https://github.com/tdrz/wysql
     - theme: alt
       text: NPM
-      link: https://www.npmjs.com/package/wysql
+      link: https://www.npmjs.com/package/@tdrz/wysql
 
 features:
   - title: Real MySQL

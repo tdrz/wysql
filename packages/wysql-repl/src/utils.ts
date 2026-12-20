@@ -1,4 +1,4 @@
-import { type WySQLInterface } from 'wysql'
+import { type WySQLInterface } from '@tdrz/wysql'
 import type { Results, Response, Schema } from './types'
 
 export async function runQuery(

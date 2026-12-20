@@ -65,7 +65,7 @@ Creating a new database takes most of the startup time. An instance started from
 
 ```ts
 import { beforeAll, beforeEach, afterEach } from 'vitest'
-import { WySQL } from 'wysql'
+import { WySQL } from '@tdrz/wysql'
 
 let emptyDatabase: Blob
 let db: WySQL

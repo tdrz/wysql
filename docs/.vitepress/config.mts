@@ -88,7 +88,7 @@ export default defineConfig({
   vite: {
     plugins: [crossOriginIsolation],
     optimizeDeps: {
-      exclude: ['wysql'],
+      exclude: ['@tdrz/wysql'],
     },
     // The MySQL server starts its threads as module workers. Their assets
     // are named like those of the pages, so that the 40 MB of mysqld.wasm

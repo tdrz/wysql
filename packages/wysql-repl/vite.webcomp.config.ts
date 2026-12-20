@@ -24,7 +24,7 @@ export default defineConfig({
     }),
   ],
   optimizeDeps: {
-    exclude: ['wysql'],
+    exclude: ['@tdrz/wysql'],
   },
   define: { 'process.env': {} },
   build: {

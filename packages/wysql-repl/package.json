@@ -1,7 +1,12 @@
 {
-  "name": "wysql-repl",
+  "name": "@tdrz/wysql-repl",
   "version": "0.0.1",
   "license": "GPL-2.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tdrz/wysql.git",
+    "directory": "packages/wysql-repl"
+  },
   "private": false,
   "description": "A REPL for wysql (MySQL in WASM) as a React component and as a web component.",
   "type": "module",
@@ -51,10 +56,10 @@
     "react-dom": "^19.0.0"
   },
   "peerDependencies": {
-    "wysql": "workspace:0.0.1"
+    "@tdrz/wysql": "workspace:0.0.1"
   },
   "peerDependenciesMeta": {
-    "wysql": {
+    "@tdrz/wysql": {
       "optional": true
     }
   },
@@ -70,6 +75,6 @@
     "vite-plugin-dts": "^4.2.3",
     "vite-plugin-libcss": "^1.1.1",
     "vitest": "^2.1.2",
-    "wysql": "workspace:*"
+    "@tdrz/wysql": "workspace:*"
   }
 }

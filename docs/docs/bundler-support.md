@@ -25,7 +25,7 @@ The headers have to come from the server that hosts your page, so how to set the
 
 ## Vite
 
-When using [Vite](https://vitejs.dev/), make sure to exclude `wysql` from dependency optimization using the `optimizeDeps` option inside `vite.config.js`. For production builds, the workers have to be bundled as ES modules and the build target has to allow top-level `await`. The dev server can send the isolation headers itself:
+When using [Vite](https://vitejs.dev/), make sure to exclude `@tdrz/wysql` from dependency optimization using the `optimizeDeps` option inside `vite.config.js`. For production builds, the workers have to be bundled as ES modules and the build target has to allow top-level `await`. The dev server can send the isolation headers itself:
 
 ```js
 import { defineConfig } from 'vite'
@@ -37,7 +37,7 @@ const isolationHeaders = {
 
 export default defineConfig({
   optimizeDeps: {
-    exclude: ['wysql'],
+    exclude: ['@tdrz/wysql'],
   },
   worker: {
     format: 'es',
@@ -71,7 +71,7 @@ export default defineConfig({
         },
       },
     ],
-    optimizeDeps: { exclude: ['wysql'] },
+    optimizeDeps: { exclude: ['@tdrz/wysql'] },
     worker: { format: 'es' },
     build: { target: 'esnext' },
   },

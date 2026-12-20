@@ -7,6 +7,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "ci:version": "pnpm exec changeset version",
+    "ci:publish": "./scripts/publish.sh && pnpm exec changeset tag",
     "ts:build": "pnpm -r --filter \"./packages/**\" build",
     "ts:build:debug": "DEBUG=true pnpm ts:build",
     "wasm:copy-wysql": "mkdir -p ./packages/wysql/release/ && cp ./mysql-server-wysql/dist/bin/mysqld.* ./packages/wysql/release/",
@@ -21,6 +23,7 @@
     "wysql:version": "pnpm -s -C packages/wysql version"
   },
   "devDependencies": {
+    "@changesets/cli": "^2.31.1",
     "@eslint/eslintrc": "^3.1.0",
     "@eslint/js": "^8.57.1",
     "@typescript-eslint/eslint-plugin": "^7.18.0",

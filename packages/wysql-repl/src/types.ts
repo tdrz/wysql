@@ -1,4 +1,4 @@
-import { type Results as BaseResults } from 'wysql'
+import { type Results as BaseResults } from '@tdrz/wysql'
 
 export type Results = BaseResults<unknown[]>
 

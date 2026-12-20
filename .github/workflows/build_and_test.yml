@@ -1,0 +1,229 @@
+name: Build and test wysql packages
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # never cancel a run on main: it may be publishing
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['main']
+  pull_request:
+
+jobs:
+  stylecheck:
+    name: Stylecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Stylecheck packages
+        run: pnpm -r stylecheck
+
+  build-all:
+    name: Install, build all and test as described in README
+    runs-on: ubuntu-latest
+    # a full build of mysqld.wasm takes long; it only runs when the
+    # mysql-server-wysql submodule changes
+    timeout-minutes: 350
+    env:
+      TZ: UTC
+    steps:
+      # The submodule (the MySQL server sources) is only fetched if mysqld
+      # has to be built.
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Get mysql-server-wysql submodule hash
+        id: mysql-server-wysql-commit-id
+        run: echo "hash=$(git rev-parse HEAD:mysql-server-wysql)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache WASM build artifacts
+        id: wasm-cache
+        uses: actions/cache@v5
+        with:
+          path: |
+            packages/wysql/release/mysqld.js
+            packages/wysql/release/mysqld.wasm
+            packages/wysql/release/mysqld.data
+          key: wasm-build-${{ steps.mysql-server-wysql-commit-id.outputs.hash }}
+
+      - name: Fetch the mysql-server-wysql submodule
+        if: steps.wasm-cache.outputs.cache-hit != 'true'
+        run: git submodule update --init --depth 1 mysql-server-wysql
+
+      - name: Build all if necessary
+        if: steps.wasm-cache.outputs.cache-hit != 'true'
+        run: pnpm build:all
+
+      - name: Build TS only packages if the WASM build is already available
+        if: steps.wasm-cache.outputs.cache-hit == 'true'
+        run: pnpm ts:build
+
+      - name: Upload the WASM build to Github artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: wysql-wasm-build-files
+          path: |
+            ./packages/wysql/release/mysqld.js
+            ./packages/wysql/release/mysqld.wasm
+            ./packages/wysql/release/mysqld.data
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test wysql
+        working-directory: ./packages/wysql
+        run: pnpm test
+
+  build-and-test:
+    name: Build and Test packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        node: [24.x, 25.x, 26.x]
+      fail-fast: false # allow the build to continue even if some tests fail
+    needs: [build-all]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+
+      - name: Download the WASM build
+        uses: actions/download-artifact@v8
+        with:
+          name: wysql-wasm-build-files
+          path: ./packages/wysql/release
+
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @tdrz/wysql exec playwright install --with-deps chromium
+
+      - name: Build
+        run: pnpm ts:build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test wysql
+        working-directory: ./packages/wysql
+        run: pnpm test
+
+      - name: Test wysql web integration
+        working-directory: ./packages/wysql
+        # retry on failure as web tests can be flaky
+        run: pnpm test:web || pnpm test:web || pnpm test:web
+
+      - name: Test wysql-repl
+        working-directory: ./packages/wysql-repl
+        # retry on failure as web tests can be flaky
+        run: pnpm test || pnpm test || pnpm test
+
+      - name: Pack the packages for distribution
+        run: |
+          mkdir -p /tmp/packages
+          pnpm --filter @tdrz/wysql --filter @tdrz/wysql-repl exec pnpm pack --pack-destination /tmp/packages
+
+      - name: Upload the packages to Github artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: wysql-packages-node-v${{ matrix.node }}
+          path: /tmp/packages/*.tgz
+          if-no-files-found: error
+          retention-days: 30
+
+  build-docs:
+    name: Build the website
+    runs-on: ubuntu-latest
+    needs: [build-all]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Download the WASM build
+        uses: actions/download-artifact@v8
+        with:
+          name: wysql-wasm-build-files
+          path: ./packages/wysql/release
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the packages needed by the docs
+        run: pnpm ts:build
+
+      - name: Build docs
+        working-directory: ./docs
+        run: pnpm run docs:build
+
+      - name: Upload the website to Github artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: wysql-website
+          path: ./docs/.vitepress/dist/**
+          retention-days: 30
+
+  changesets-release:
+    if: github.event_name == 'push'
+    permissions:
+      id-token: write # Required for npm trusted publishing (OIDC)
+      contents: write # to create release (changesets/action)
+      issues: write # to post issue comments (changesets/action)
+      pull-requests: write # to create pull request (changesets/action)
+    name: Make a PR or publish
+    runs-on: ubuntu-latest
+    needs: [stylecheck, build-and-test]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # with the tags: only new versions are tagged and released
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24 # Required for npm trusted publishing (npm 11.5.1+)
+          cache: pnpm
+
+      - name: Download the WASM build
+        uses: actions/download-artifact@v8
+        with:
+          name: wysql-wasm-build-files
+          path: ./packages/wysql/release
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm ts:build
+      - name: Create Release Pull Request or Publish
+        id: changesets
+        uses: changesets/action@v1
+        with:
+          version: pnpm ci:version
+          publish: pnpm ci:publish
+          title: 'chore: publish new package versions'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

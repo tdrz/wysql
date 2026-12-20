@@ -12,8 +12,8 @@ session with your WASM MySQL in the page. Ported from PGlite's
 ## React
 
 ```tsx
-import { WySQL } from 'wysql'
-import { Repl } from 'wysql-repl'
+import { WySQL } from '@tdrz/wysql'
+import { Repl } from '@tdrz/wysql-repl'
 
 const db = new WySQL()
 
@@ -32,8 +32,8 @@ Props: `db` (required), `border`, `theme` (`'light' | 'dark' | 'auto'`),
 <wysql-repl id="repl"></wysql-repl>
 
 <script type="module">
-  import { WySQL } from 'wysql'
-  import 'wysql-repl/webcomponent'
+  import { WySQL } from '@tdrz/wysql'
+  import '@tdrz/wysql-repl/webcomponent'
 
   document.getElementById('repl').db = new WySQL()
 </script>

@@ -5,7 +5,7 @@ with a TypeScript client. There is no network involved; SQL goes straight
 into a session inside the server.
 
 ```ts
-import { WySQL } from 'wysql'
+import { WySQL } from '@tdrz/wysql'
 
 const db = await WySQL.create() // in memory
 // const db = await WySQL.create('./my-datadir')   // Node.js: kept on disk
@@ -65,7 +65,7 @@ require-corp`): the server is wasm64 and uses threads.
 - In the browser the database lives in memory only; use `dumpDataDir()` to
   keep it.
 - With a bundler, keep the package out of dependency pre-bundling (Vite:
-  `optimizeDeps: { exclude: ['wysql'] }`).
+  `optimizeDeps: { exclude: ['@tdrz/wysql'] }`).
 
 ## Development
 

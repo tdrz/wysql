@@ -36,14 +36,14 @@ This is the REPL with a full MySQL server embedded in the page:
 ## React Component
 
 ```bash
-npm install wysql-repl
+npm install @tdrz/wysql-repl
 ```
 
 then to include in a page:
 
 ```tsx
-import { WySQL } from 'wysql'
-import { Repl } from 'wysql-repl'
+import { WySQL } from '@tdrz/wysql'
+import { Repl } from '@tdrz/wysql-repl'
 
 const db = new WySQL()
 
@@ -84,8 +84,8 @@ Although the wysql REPL is built with React, it's also available as a web compon
 <wysql-repl id="repl"></wysql-repl>
 
 <script type="module">
-  import { WySQL } from 'wysql'
-  import 'wysql-repl/webcomponent'
+  import { WySQL } from '@tdrz/wysql'
+  import '@tdrz/wysql-repl/webcomponent'
 
   // Create a wysql instance
   const db = new WySQL()
@@ -106,8 +106,8 @@ The REPL Web Component can be used with Vue.js:
 
 ```vue
 <script setup>
-import { WySQL } from 'wysql'
-import 'wysql-repl/webcomponent'
+import { WySQL } from '@tdrz/wysql'
+import '@tdrz/wysql-repl/webcomponent'
 
 const db = new WySQL()
 </script>

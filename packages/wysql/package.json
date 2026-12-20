@@ -1,5 +1,5 @@
 {
-  "name": "wysql",
+  "name": "@tdrz/wysql",
   "version": "0.0.1",
   "private": false,
   "description": "wysql is a WASM MySQL build packaged into a TypeScript client library that enables you to run MySQL in Node.js and the browser, with no need to install any other dependencies.",
@@ -12,6 +12,11 @@
     "wysql"
   ],
   "license": "GPL-2.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tdrz/wysql.git",
+    "directory": "packages/wysql"
+  },
   "module": "dist/index.js",
   "exports": {
     ".": {

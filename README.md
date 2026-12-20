@@ -6,7 +6,7 @@ modelled on [PGlite](https://github.com/electric-sql/pglite) (Postgres in
 WASM) and follows its structure and commands.
 
 ```ts
-import { WySQL } from 'wysql'
+import { WySQL } from '@tdrz/wysql'
 
 const db = await WySQL.create()
 await db.exec(`

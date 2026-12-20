@@ -9,15 +9,15 @@ Install into your project:
 ::: code-group
 
 ```bash [npm]
-npm install wysql
+npm install @tdrz/wysql
 ```
 
 ```bash [pnpm]
-pnpm install wysql
+pnpm install @tdrz/wysql
 ```
 
 ```bash [yarn]
-yarn add wysql
+yarn add @tdrz/wysql
 ```
 
 :::
@@ -27,7 +27,7 @@ wysql needs Node.js 24 or newer, and it is an ES module: import it from an ES mo
 To use the in-memory MySQL:
 
 ```js
-import { WySQL } from 'wysql'
+import { WySQL } from '@tdrz/wysql'
 
 const db = new WySQL()
 ```
@@ -45,7 +45,7 @@ The first start creates a new database, which takes a few seconds. A data direct
 It can be installed and imported using your usual package manager:
 
 ```js
-import { WySQL } from 'wysql'
+import { WySQL } from '@tdrz/wysql'
 ```
 
 Then for an in-memory MySQL:

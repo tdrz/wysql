@@ -7,7 +7,7 @@ import {
   defaultDarkTheme,
 } from '../src/Repl.js'
 import type { ReplProps, ReplTheme } from '../src/Repl.js'
-import type { WySQLInterface } from 'wysql'
+import type { WySQLInterface } from '@tdrz/wysql'
 import type { Extension } from '@uiw/react-codemirror'
 
 // @ts-ignore uses CSS loader

@@ -1,4 +1,4 @@
-import { WySQL } from 'wysql'
+import { WySQL } from '@tdrz/wysql'
 import './App.css'
 import { Repl } from './Repl'
 

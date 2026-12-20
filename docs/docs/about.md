@@ -5,7 +5,7 @@ wysql is a [WASM](https://webassembly.org/) build of the MySQL server (`mysqld`)
 Getting started with wysql is simple: just install and import the NPM package, then create your embedded database:
 
 ```js
-import { WySQL } from 'wysql'
+import { WySQL } from '@tdrz/wysql'
 
 const db = new WySQL()
 await db.query("select 'Hello world' as message;")

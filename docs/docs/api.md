@@ -9,7 +9,7 @@ outline: [2, 3]
 The main constructor is imported as:
 
 ```ts
-import { WySQL } from 'wysql'
+import { WySQL } from '@tdrz/wysql'
 ```
 
 The preferred way to create a wysql instance is with the `WySQL.create()` static method that returns a promise, resolving to the new instance.
@@ -51,7 +51,7 @@ See [Filesystems](./filesystems.md).
   An object of type `{ [mysqlType: number]: (value: any, column: RawColumn) => any }` mapping MySQL column types to parser functions, which replace the [default conversion](#values) of that type. The `types` export has a constant for each MySQL column type.
 
   ```ts
-  import { WySQL, types } from 'wysql'
+  import { WySQL, types } from '@tdrz/wysql'
 
   const db = await WySQL.create({
     parsers: {
@@ -65,7 +65,7 @@ See [Filesystems](./filesystems.md).
   An array of strings that will be passed to the server as extra command line options. This is the set of options one would pass to a native `mysqld`.
 
   ```ts
-  import { WySQL } from 'wysql'
+  import { WySQL } from '@tdrz/wysql'
 
   const db = await WySQL.create({
     startParams: ['--sql-mode=ANSI_QUOTES'],
@@ -76,7 +76,7 @@ See [Filesystems](./filesystems.md).
   An array of strings that will be passed to the one-time run of the server that initializes a new database (`mysqld --initialize-insecure`).
 
   ```ts
-  import { WySQL } from 'wysql'
+  import { WySQL } from '@tdrz/wysql'
 
   const db = await WySQL.create({
     initParams: ['--lower-case-table-names=1'],
@@ -117,7 +117,7 @@ The `query` and `exec` methods take an optional `options` objects with the follo
 - `parsers: ParserOptions` <br />
   An object mapping MySQL column types to parser functions. This option overrides any parsers set at the instance level.
   ```ts
-  import { types } from 'wysql'
+  import { types } from '@tdrz/wysql'
   await db.query(`SELECT * FROM test WHERE name = ?;`, ['test'], {
     parsers: {
       [types.BLOB]: (value) => value.toUpperCase(),
@@ -148,7 +148,7 @@ await db.query('SELECT * FROM test WHERE id IN (?)', [[1, 2, 3]])
 The functions that do this are exported, to build SQL text yourself:
 
 ```ts
-import { escape, escapeId, formatQuery } from 'wysql'
+import { escape, escapeId, formatQuery } from '@tdrz/wysql'
 
 escape("it's") // 'it\'s' (with the quotes)
 escapeId('my table') // `my table`
@@ -373,7 +373,7 @@ The [`parsers`](#options) option replaces the conversion of a type. The server r
 When the server reports an error for a statement, the query method rejects with a `SqlError`:
 
 ```ts
-import { SqlError } from 'wysql'
+import { SqlError } from '@tdrz/wysql'
 
 try {
   await db.query('SELECT * FROM missing')
