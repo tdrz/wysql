@@ -1,0 +1,6 @@
+# wysql needs cross-origin isolated pages (WebAssembly threads). This file
+# is read by Netlify and Cloudflare Pages; other hosts need the same two
+# headers configured in their own way.
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp

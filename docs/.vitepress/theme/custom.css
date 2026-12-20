@@ -1,0 +1,91 @@
+:root,
+.dark {
+  --vp-nav-logo-height: 30px;
+
+  --wysql-color: #ffb454;
+
+  --vp-c-brand-1: var(--wysql-color);
+  --vp-c-brand-2: #f5a742;
+  --vp-c-brand-3: #db9233;
+}
+
+.dark {
+  --vp-c-text-1: rgba(255, 255, 245, 0.92);
+  --vp-c-text-2: rgba(235, 235, 245, 0.75);
+  --vp-c-text-3: rgba(235, 235, 245, 0.55);
+}
+
+@media (max-width: 575px) {
+  .hide-xs {
+    display: none;
+  }
+}
+
+.VPHomeHero .VPImage.image-src {
+  max-width: min(calc(250px + 25vw), 560px);
+  margin-left: -40px;
+  margin-top: 10px;
+}
+@media (max-width: 959px) {
+  .VPHomeHero .image .image-container {
+    height: calc(190px + 15vw) !important;
+    margin-top: -20px;
+  }
+  .VPHomeHero .VPImage.image-src {
+    margin-left: 0px;
+  }
+}
+
+.VPFeatures {
+  padding-top: 15px !important;
+  padding-bottom: 45px;
+}
+.VPFeature h2.title {
+  font-size: 20px;
+}
+
+.VPFeature .details {
+  font-weight: 600 !important;
+}
+.VPFeature .details,
+.VPButton.medium,
+.link-btn,
+.message,
+.copywrite {
+  font-size: 14.5px !important;
+}
+
+.vp-doc blockquote {
+  margin: 25px 10px 30px;
+}
+
+.VPButton.brand {
+  color: var(--vp-c-gray-3) !important;
+}
+
+@media (min-width: 768px) {
+  .VPNav a.VPLink[href="https://github.com/tdrz/wysql"]::after
+  {
+    display: none !important;
+  }
+  .VPNav a.VPLink[href="https://github.com/tdrz/wysql"] span
+  {
+    border-radius: 20px;
+    padding: 0 15px;
+    line-height: 30px;
+    font-size: 14.5px;
+    color: var(--vp-c-gray-3) !important;
+    border-color: var(--vp-button-brand-border);
+    background-color: var(--vp-button-brand-bg);
+    transition:
+      color 0.25s,
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+  .VPNav a.VPLink[href="https://github.com/tdrz/wysql"] span:hover
+  {
+    border-color: var(--vp-button-brand-hover-border);
+    color: var(--vp-button-brand-hover-text);
+    background-color: var(--vp-button-brand-hover-bg);
+  }
+}
