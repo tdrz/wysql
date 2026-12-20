@@ -26,6 +26,15 @@
   max-height: none;
 }
 
+.VPHomeHero .tagline .hero-disclaimer {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+}
+
 .VPFeatures {
   padding-top: 15px !important;
   padding-bottom: 45px;

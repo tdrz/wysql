@@ -5,7 +5,7 @@ layout: home
 hero:
   name: 'wysql'
   text: 'Embeddable MySQL'
-  tagline: 'Run a real MySQL server locally in WASM, in Node.js and in the browser.'
+  tagline: 'Run a real MySQL server locally in WASM, in Node.js and in the browser.<span class="hero-disclaimer">*Not affiliated with or endorsed by Oracle. MySQL is a trademark of Oracle Corporation.</span>'
   image:
     src: /img/brand/icon.svg
     alt: wysql
