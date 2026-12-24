@@ -208,7 +208,7 @@ if (props.autostart) start()
   <div v-else class="repl repl-idle">
     <p v-if="error" class="repl-error">{{ error }}</p>
     <button class="repl-start" @click="start()">
-      {{ error ? 'Try again' : 'Start MySQL' }}
+      {{ error ? 'Try again' : 'Start WySQL' }}
     </button>
     <p class="repl-note">
       Starting downloads the WASM build of MySQL (about 14 MB compressed). It
