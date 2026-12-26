@@ -34,6 +34,12 @@ export default defineConfig({
         href: '/img/brand/icon.svg',
       },
     ],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:url', content: 'https://wysql.com/' }],
+    ['meta', { property: 'og:title', content: 'wysql — Embeddable MySQL' }],
+    ['meta', { property: 'og:description', content: 'MySQL in WASM' }],
+    ['meta', { property: 'og:image', content: 'https://wysql.com/img/brand/icon.png' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ],
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
